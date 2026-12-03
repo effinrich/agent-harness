@@ -27,6 +27,14 @@ Then, in the target repo:
 
 Rules about code style, layout and product voice go in the target's `AGENTS.md`. The agents read it; they hold none of those rules themselves.
 
+## Known gaps
+
+Fix each when a real repo hits it, with a fixture in `template/scripts/gate-loosening/fixtures/`.
+
+- ESLint flat configs are read as text, not run. Rules built at runtime (loops, imported objects, spread from a shared package) are not seen.
+- No Python gate detection (Ruff, mypy, pytest skips, coverage in `pyproject.toml`).
+- `gates.json` can still be forged by an agent. Re-run `verify-gates.mjs` to check it.
+
 ## Test
 
 ```sh
