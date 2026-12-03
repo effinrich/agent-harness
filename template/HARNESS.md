@@ -17,7 +17,7 @@ Agent definitions: `.claude/agents/`. A one-file question skips the loop.
 
 `node scripts/verify-gates.mjs`
 
-Runs every command in `harness.config.json` `gates` and writes `_workspace/gates.json`. The gates pass only when that file says `pass`. Do not write the file by hand.
+Runs every command in `harness.config.json` `gates` and writes `_workspace/gates.json`. The gates pass only when that file says `pass`. Do not write the file by hand; a hook blocks it, and CI (`.github/workflows/gates.yml`) re-runs the gates and is the real verdict.
 
 CI: `.github/workflows/gate-loosening.yml` fails a PR that weakens lint (oxlint, ESLint), tsconfig, test or coverage settings, unless the PR carries the `gate-change-approved` label.
 

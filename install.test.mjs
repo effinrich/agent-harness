@@ -21,6 +21,9 @@ test("copies the template and never overwrites an existing file", () => {
     join("scripts", "check-gate-loosening.mjs"),
     join(".claude", "agents", "harness-qa.md"),
     join(".github", "workflows", "gate-loosening.yml"),
+    join(".github", "workflows", "gates.yml"),
+    join(".claude", "settings.json"),
+    join("scripts", "guard-gates-file.mjs"),
   ]) {
     assert.ok(copied.includes(rel), `missing ${rel}`);
   }

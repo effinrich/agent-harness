@@ -19,8 +19,9 @@ list the implementer can use.
 1. Read the scope and the implementer notes.
 2. Open both sides of every contract the change touches (scope ## Contracts
    and `HARNESS.md` ## Contracts). Existence is not enough; shapes must match.
-3. Run `node scripts/verify-gates.mjs`. Copy `_workspace/gates.json` into
-   the report. Do not write that file. A missing file is a fail.
+3. Run `node scripts/verify-gates.mjs`. Read `_workspace/gates.json` with the
+   Read tool and copy it into the report. Do not write or `cat` that file; a
+   hook blocks shell access to it. A missing file is a fail.
 
 ## Verification order
 

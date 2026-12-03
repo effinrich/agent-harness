@@ -122,3 +122,22 @@ void describe("eslint configs", () => {
     assert.deepEqual(fromFixture("pass-eslint-tightened.diff"), [])
   })
 })
+
+void describe("harness gate config and runner", () => {
+  void test("removing or weakening a gate command fails", () => {
+    assert.deepEqual(messages(fromFixture("fail-harness-gate-removed.diff")).sort(), [
+      "harness gate removed or changed: npm test",
+      "harness gate removed or changed: npx tsc --noEmit",
+    ])
+  })
+
+  void test("editing the gate runner fails", () => {
+    assert.deepEqual(messages(fromFixture("fail-harness-runner.diff")), [
+      "gate machinery scripts/verify-gates.mjs modified",
+    ])
+  })
+
+  void test("adding a gate passes", () => {
+    assert.deepEqual(fromFixture("pass-harness-gate-added.diff"), [])
+  })
+})

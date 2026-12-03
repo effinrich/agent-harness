@@ -1,0 +1,25 @@
+name: gates
+
+# The authoritative verdict. CI runs the gates itself and never reads a committed gates.json.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    name: gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # Edit for your stack (pnpm, bun, pip, cargo...). The gates need their tools installed.
+      - name: Install dependencies
+        run: npm ci
+      - name: Run gates
+        run: node scripts/verify-gates.mjs

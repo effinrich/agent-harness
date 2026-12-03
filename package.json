@@ -8,7 +8,7 @@
     "agent-harness": "install.mjs"
   },
   "scripts": {
-    "test": "node --test \"template/scripts/gate-loosening/*.test.mjs\" install.test.mjs && node template/scripts/verify-gates.mjs --self-check"
+    "test": "node --test \"template/scripts/gate-loosening/*.test.mjs\" install.test.mjs && node template/scripts/verify-gates.mjs --self-check && node template/scripts/guard-gates-file.mjs --self-check"
   },
   "engines": {
     "node": ">=22"
