@@ -1,0 +1,15 @@
+diff --git a/.oxlintrc.json b/.oxlintrc.json
+--- a/.oxlintrc.json
++++ b/.oxlintrc.json
+@@ -1,8 +1,8 @@
+ {
+   "categories": {
+     "correctness": "error"
+   },
+   "rules": {
+-    "no-console": "error",
+-    "react/jsx-key": "error"
++    "no-console": "warn",
++    "react/jsx-key": "off"
+   }
+ }

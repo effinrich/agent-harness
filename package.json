@@ -1,0 +1,16 @@
+{
+  "name": "agent-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Architect → implementer → QA agent loop with an exit-code gate and a CI guard against gate loosening.",
+  "bin": {
+    "agent-harness": "install.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"template/scripts/gate-loosening/*.test.mjs\" install.test.mjs && node template/scripts/verify-gates.mjs --self-check"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

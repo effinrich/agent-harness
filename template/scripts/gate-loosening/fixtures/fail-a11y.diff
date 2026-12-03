@@ -1,0 +1,13 @@
+diff --git a/.storybook/preview.ts b/.storybook/preview.ts
+--- a/.storybook/preview.ts
++++ b/.storybook/preview.ts
+@@ -1,8 +1,8 @@
+ const preview = {
+   parameters: {
+     a11y: {
+-      test: "error"
++      test: "todo"
+     }
+   }
+ }
+ export default preview

@@ -1,0 +1,9 @@
+diff --git a/chromatic.config.json b/chromatic.config.json
+--- a/chromatic.config.json
++++ b/chromatic.config.json
+@@ -1,5 +1,5 @@
+ {
+   "onlyChanged": true,
+-  "diffThreshold": 0.063
++  "diffThreshold": 0.5
+ }

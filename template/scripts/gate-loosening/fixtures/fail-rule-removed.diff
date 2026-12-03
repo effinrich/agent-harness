@@ -1,0 +1,11 @@
+diff --git a/.oxlintrc.json b/.oxlintrc.json
+--- a/.oxlintrc.json
++++ b/.oxlintrc.json
+@@ -1,7 +1,6 @@
+ {
+   "rules": {
+-    "no-console": "error",
+-    "react/no-multi-comp": "error"
++    "no-console": "error"
+   }
+ }
