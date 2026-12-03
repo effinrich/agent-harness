@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { cpSync, existsSync, readdirSync, statSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -31,12 +31,11 @@ export function install(target) {
   return { copied, skipped };
 }
 
-if (resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1] ?? "")) {
-  const target = process.argv[2];
-  if (!target) {
-    console.error("usage: node install.mjs <target-repo>");
-    process.exit(1);
-  }
+// realpath: npx runs the bin through a symlink in node_modules/.bin.
+const invoked = process.argv[1] && existsSync(process.argv[1]) ? realpathSync(process.argv[1]) : "";
+if (realpathSync(fileURLToPath(import.meta.url)) === invoked) {
+  const target = process.argv[2] ?? ".";
+  console.log(`installing into ${resolve(target)}`);
   const { copied, skipped } = install(target);
   console.log(`copied ${copied.length} files`);
   for (const rel of skipped) console.log(`skipped (exists): ${rel}`);

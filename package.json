@@ -1,16 +1,42 @@
 {
-  "name": "agent-harness",
+  "name": "@forgekit.cloud/agent-harness",
   "version": "0.1.0",
-  "private": true,
-  "type": "module",
   "description": "Architect → implementer → QA agent loop with an exit-code gate and a CI guard against gate loosening.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rich Tillman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/effinrich/agent-harness.git"
+  },
+  "homepage": "https://github.com/effinrich/agent-harness#readme",
+  "bugs": {
+    "url": "https://github.com/effinrich/agent-harness/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "agents",
+    "harness",
+    "ci",
+    "lint",
+    "quality-gate"
+  ],
   "bin": {
     "agent-harness": "install.mjs"
   },
+  "files": [
+    "install.mjs",
+    "template",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test \"template/scripts/gate-loosening/*.test.mjs\" install.test.mjs && node template/scripts/verify-gates.mjs --self-check && node template/scripts/guard-gates-file.mjs --self-check"
   },
   "engines": {
     "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

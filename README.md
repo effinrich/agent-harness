@@ -8,14 +8,17 @@ A small, project-agnostic harness for feature work with Claude Code subagents. I
 
 The point is that "done" comes from commands, not from an agent saying so. Agents can't pass the gate by claiming success, can't pass CI by turning rules off, and can't fake the verdict file (see [Anti-forgery](#anti-forgery)).
 
-Extracted from the hirameki-expo repo. Needs Node 22 or later. No dependencies.
+Needs Node 22 or later. No dependencies. MIT licensed.
 
 ## Install
 
+From the root of your repo:
+
 ```sh
-git clone https://github.com/effinrich/agent-harness
-node agent-harness/install.mjs /path/to/your-repo
+npx @forgekit.cloud/agent-harness
 ```
+
+Or pass a path: `npx @forgekit.cloud/agent-harness /path/to/your-repo`. From a clone, `node install.mjs <path>` does the same.
 
 The installer copies `template/` into the target. It never overwrites a file that already exists; it lists each skipped file so you can merge by hand.
 
