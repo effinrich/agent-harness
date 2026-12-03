@@ -4,7 +4,7 @@ A small, project-agnostic harness for Claude Code feature work:
 
 - **Loop**: `harness-architect` → `harness-implementer` → `harness-qa` subagents, handing off through files in `_workspace/`.
 - **Gate**: `scripts/verify-gates.mjs` runs the commands in `harness.config.json` and writes `_workspace/gates.json` from exit codes only. Done means that file says `pass`.
-- **CI guard**: `.github/workflows/gate-loosening.yml` fails a PR that weakens lint rules (oxlint), tsconfig strict flags, inline disables, skipped or deleted tests, coverage thresholds, or Storybook/Chromatic checks, unless the PR has the `gate-change-approved` label.
+- **CI guard**: `.github/workflows/gate-loosening.yml` fails a PR that weakens lint rules (oxlint, ESLint flat or legacy config, `.eslintignore`), tsconfig strict flags, inline disables, skipped or deleted tests, coverage thresholds, or Storybook/Chromatic checks, unless the PR has the `gate-change-approved` label.
 
 Extracted from the hirameki-expo repo. Needs Node 22+.
 

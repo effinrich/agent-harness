@@ -1,0 +1,8 @@
+diff --git a/.eslintignore b/.eslintignore
+--- a/.eslintignore
++++ b/.eslintignore
+@@ -1,2 +1,4 @@
+ node_modules
+ dist
++# legacy
++src/**

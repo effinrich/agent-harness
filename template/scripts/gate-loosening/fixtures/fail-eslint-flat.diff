@@ -1,0 +1,21 @@
+diff --git a/eslint.config.mjs b/eslint.config.mjs
+--- a/eslint.config.mjs
++++ b/eslint.config.mjs
+@@ -1,14 +1,14 @@
+ import js from "@eslint/js"
+ import tseslint from "typescript-eslint"
+ 
+ export default [
+-  { ignores: ["dist/**"] },
++  { ignores: ["dist/**", "src/legacy/**"] },
+   js.configs.recommended,
+-  ...tseslint.configs.strict,
+   {
+     rules: {
+-      "no-console": "error",
++      "no-console": "warn",
+       "@typescript-eslint/no-explicit-any": ["error"],
++      "eqeqeq": "off",
+     },
+   },
+ ]

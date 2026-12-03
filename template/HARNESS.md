@@ -19,7 +19,7 @@ Agent definitions: `.claude/agents/`. A one-file question skips the loop.
 
 Runs every command in `harness.config.json` `gates` and writes `_workspace/gates.json`. The gates pass only when that file says `pass`. Do not write the file by hand.
 
-CI: `.github/workflows/gate-loosening.yml` fails a PR that weakens lint, tsconfig, test or coverage settings, unless the PR carries the `gate-change-approved` label.
+CI: `.github/workflows/gate-loosening.yml` fails a PR that weakens lint (oxlint, ESLint), tsconfig, test or coverage settings, unless the PR carries the `gate-change-approved` label.
 
 ## Surfaces
 

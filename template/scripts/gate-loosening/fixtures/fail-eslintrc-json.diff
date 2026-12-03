@@ -1,0 +1,12 @@
+diff --git a/.eslintrc.json b/.eslintrc.json
+--- a/.eslintrc.json
++++ b/.eslintrc.json
+@@ -1,7 +1,6 @@
+ {
+-  "extends": ["eslint:recommended", "plugin:react/recommended"],
++  "extends": ["eslint:recommended"],
+   "rules": {
+-    "no-unused-vars": 2,
+     "react/jsx-key": "error"
+   }
+ }
