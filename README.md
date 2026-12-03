@@ -20,6 +20,12 @@ npx @forgekit.cloud/agent-harness
 
 Or pass a path: `npx @forgekit.cloud/agent-harness /path/to/your-repo`. From a clone, `node install.mjs <path>` does the same.
 
+As an agent skill (Claude Code, Cursor, Codex and others), so the agent can install and run it for you:
+
+```sh
+npx skills add effinrich/agent-harness
+```
+
 The installer copies `template/` into the target. It never overwrites a file that already exists; it lists each skipped file so you can merge by hand.
 
 It installs:
