@@ -1,6 +1,6 @@
 {
   "name": "@forgekit.cloud/agent-harness",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Architect → implementer → QA agent loop with an exit-code gate and a CI guard against gate loosening.",
   "type": "module",
   "license": "MIT",
@@ -26,12 +26,14 @@
   },
   "files": [
     "install.mjs",
+    "setup.mjs",
+    "setup-probe.mjs",
     "template",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test \"template/scripts/gate-loosening/*.test.mjs\" install.test.mjs && node template/scripts/verify-gates.mjs --self-check && node template/scripts/guard-gates-file.mjs --self-check"
+    "test": "node --test \"template/scripts/gate-loosening/*.test.mjs\" install.test.mjs setup.test.mjs && node template/scripts/verify-gates.mjs --self-check && node template/scripts/guard-gates-file.mjs --self-check"
   },
   "engines": {
     "node": ">=22"

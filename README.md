@@ -26,7 +26,14 @@ As an agent skill (Claude Code, Cursor, Codex and others), so the agent can inst
 npx skills add effinrich/agent-harness
 ```
 
-The installer copies `template/` into the target. It never overwrites a file that already exists; it lists each skipped file so you can merge by hand.
+The installer copies `template/` into the target. It never overwrites a file that already exists; it lists each skipped file so you can merge by hand. After the copy it runs setup: it probes the tree, runs candidate gate commands, writes only the commands that exit 0, drafts `## Surfaces` in `HARNESS.md`, and points `.github/workflows/gates.yml` at the detected package manager.
+
+```sh
+npx @forgekit.cloud/agent-harness --setup
+npx @forgekit.cloud/agent-harness --no-setup
+```
+
+`--setup` reruns detection on an existing install. `--no-setup` copies files only.
 
 It installs:
 
@@ -43,7 +50,9 @@ It installs:
 
 ## Set up
 
-1. **Gate commands.** Edit `harness.config.json`. Each entry is a shell command; all must exit 0 for a pass.
+Setup runs at the end of install. It looks for a `gate` script first, then lint, typecheck, check, test, `check:*`, `test:*`, and `build` / `build:*`. It also tries stack commands when the matching files exist: `ruff` / `pytest`, `cargo clippy` / `cargo test`, `go vet` / `go test`, `make test`, and `openclaw config validate`. A candidate becomes a gate only if it exits 0. If none pass, `gates` stays empty and `verify-gates.mjs` fails closed.
+
+1. **Gate commands.** Read `harness.config.json`. Add or remove commands if setup missed the repo's real definition of done. Each entry is a shell command; all must exit 0 for a pass.
 
    ```json
    {
@@ -53,11 +62,11 @@ It installs:
 
    Any language works: `"ruff check ."`, `"cargo clippy -- -D warnings"`, `"go vet ./..."`.
 
-2. **Surfaces.** In `HARNESS.md` under `## Surfaces`, list the parts of the repo a change can touch and their root paths (for example web, native, API, data). The architect scopes each request against this list.
+2. **Surfaces.** Setup drafts `## Surfaces` from the live tree. Edit names and paths so they match how the project is actually split. The architect scopes each request against this list.
 
-3. **Contracts.** Under `## Contracts`, list producer/consumer pairs (an API route and the client that calls it, a database writer and its readers). QA opens both sides of each pair the change touches.
+3. **Contracts.** Under `## Contracts`, confirm producer/consumer pairs (an API route and the client that calls it, a database writer and its readers). Setup lists candidates only. QA opens both sides of each pair the change touches.
 
-4. **Project rules.** Keep code style, layout and product rules in your own `AGENTS.md` (or `CLAUDE.md`). The agents read it and hold none of those rules themselves. Add a line there pointing feature work at `HARNESS.md`, for example:
+4. **Project rules.** Keep code style, layout and product rules in your own `AGENTS.md` (or `CLAUDE.md`). Setup points `HARNESS.md` at the rules file it finds, including `workspace/AGENTS.md`. Add a line there pointing feature work at `HARNESS.md`, for example:
 
    > Feature changes follow the loop in `HARNESS.md`. A one-file question skips it.
 
@@ -65,7 +74,7 @@ It installs:
 
 6. **Optional.** Add `"verify:gates": "node scripts/verify-gates.mjs"` to `package.json`, and add `_workspace/` to `.gitignore` if you don't want the handoff files committed.
 
-7. **CI.** In `.github/workflows/gates.yml`, change the `Install dependencies` step to your stack (`pnpm install --frozen-lockfile`, `bun install`, `pip install -r requirements.txt`...). Create a `gate-change-approved` label in the GitHub repo. Mark the `gates` and `gate-loosening` checks as required in branch protection, and add `scripts/gate-loosening/` and the workflow to `CODEOWNERS` so the guard itself can't be edited quietly.
+7. **CI.** Setup rewrites the install step in `.github/workflows/gates.yml` when that file was copied by this install (`npm ci`, `pnpm install --frozen-lockfile`, `bun install --frozen-lockfile`, `yarn install --frozen-lockfile`, or no dependency install when there is no package manager). If the repo already had `gates.yml`, edit it by hand. Create a `gate-change-approved` label in the GitHub repo. Mark the `gates` and `gate-loosening` checks as required in branch protection, and add `scripts/gate-loosening/` and the workflow to `CODEOWNERS` so the guard itself can't be edited quietly.
 
 ## How the loop runs
 
@@ -155,4 +164,4 @@ Fix each when a real repo hits it, with a fixture in `template/scripts/gate-loos
 npm test
 ```
 
-Runs the detector tests, the installer test, and the self-checks for the gate runner and the hook.
+Runs the detector tests, the installer and setup tests, and the self-checks for the gate runner and the hook.

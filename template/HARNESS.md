@@ -1,6 +1,6 @@
 # Harness
 
-Project rules live in `AGENTS.md`. This file is the loop, the gate, the surfaces, and the contracts. Fill in the two TODO sections; the agents read them.
+Project rules live in `AGENTS.md`. This file is the loop, the gate, the surfaces, and the contracts. Setup drafts Surfaces from the live tree; confirm Contracts before feature work.
 
 ## Loop
 

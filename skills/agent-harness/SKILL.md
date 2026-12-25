@@ -15,13 +15,17 @@ From the repo root:
 npx @forgekit.cloud/agent-harness
 ```
 
-It copies files in and never overwrites existing ones; it prints each skipped file. Then:
+It copies files in and never overwrites existing ones; it prints each skipped file. Install then runs setup: probe the tree, run candidate commands, write only gates that exit 0, draft `## Surfaces`, and match the CI install step to the lockfile.
 
-1. Set `gates` in `harness.config.json` to the repo's real lint, typecheck and test commands. Read `package.json` (or the stack's equivalent) to find them; do not invent scripts.
-2. Fill in `## Surfaces` and `## Contracts` in `HARNESS.md` from the live tree.
+Then:
+
+1. Read `harness.config.json`. If setup missed the repo's real definition of done, add those commands. Do not invent scripts that are not in the tree.
+2. Edit the drafted `## Surfaces` if the names are wrong. Confirm `## Contracts` in `HARNESS.md` from the live tree; setup lists candidates only.
 3. If `.claude/settings.json` was skipped, merge its `PreToolUse` hook into the existing file.
-4. Edit the install step in `.github/workflows/gates.yml` for the repo's package manager.
+4. If `.github/workflows/gates.yml` was skipped, edit its install step for the repo's package manager.
 5. Run `node scripts/verify-gates.mjs` and report the verdict and exit codes.
+
+Rerun detection with `npx @forgekit.cloud/agent-harness --setup`. Copy only with `--no-setup`.
 
 Tell the user to create the `gate-change-approved` label and mark the `gates` and `gate-loosening` checks required. Those are GitHub settings you should not change without asking.
 

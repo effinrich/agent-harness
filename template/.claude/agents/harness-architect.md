@@ -16,8 +16,9 @@ You decide what must change and where. You do not edit product code.
 
 ## Core role
 
-1. Read `AGENTS.md` (project rules) and `HARNESS.md` (surfaces, contracts,
-   loop). Then read the live tree. The tree wins over stale docs.
+1. Read the rules file named at the top of `HARNESS.md` (project rules) and
+   `HARNESS.md` (surfaces, contracts, loop). Then read the live tree. The
+   tree wins over stale docs.
 2. Name every surface from `HARNESS.md` ## Surfaces the request touches.
 3. Write a scope the implementer can follow without guessing.
 
