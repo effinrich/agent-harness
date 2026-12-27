@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url"
 
 import { detect, formatViolations } from "./detect.mjs"
 import { parseDiff } from "./parse-diff.mjs"
+import { toUnifiedDiff } from "./utils.mjs"
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), "fixtures")
 
@@ -50,6 +51,22 @@ void describe("gate-loosening fixtures that must fail", () => {
 
   void test("coverage threshold lowered", () => {
     const violations = fromFixture("fail-coverage.diff")
+    assert.ok(messages(violations).some((text) => text.includes("lines") && text.includes("80 -> 50")))
+  })
+
+  void test("nested coverageThreshold.global metrics are not truncated", () => {
+    const oldText = "module.exports = { coverageThreshold: { global: { lines: 80, branches: 70 } } }\n"
+    const newText = "module.exports = { coverageThreshold: { global: { lines: 50, branches: 70 } } }\n"
+    const violations = detect(parseDiff(toUnifiedDiff("jest.config.js", oldText, newText)))
+    assert.ok(messages(violations).some((text) => text.includes("lines") && text.includes("80 -> 50")))
+  })
+
+  void test("sibling nested coverage thresholds after the first closing brace are read", () => {
+    const oldText =
+      'module.exports = { coverageThreshold: { "./src/foo.js": { branches: 90 }, global: { lines: 80 } } }\n'
+    const newText =
+      'module.exports = { coverageThreshold: { "./src/foo.js": { branches: 90 }, global: { lines: 50 } } }\n'
+    const violations = detect(parseDiff(toUnifiedDiff("jest.config.js", oldText, newText)))
     assert.ok(messages(violations).some((text) => text.includes("lines") && text.includes("80 -> 50")))
   })
 

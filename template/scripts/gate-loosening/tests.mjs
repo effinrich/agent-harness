@@ -45,13 +45,46 @@ function walkThresholds(value, found, inCoverage) {
   }
 }
 
+function balancedObject(text, openIndex) {
+  let depth = 0
+  let quote = null
+  for (let i = openIndex; i < text.length; i++) {
+    const ch = text[i]
+    if (quote) {
+      if (ch === "\\" && quote !== "`") {
+        i++
+        continue
+      }
+      if (ch === quote) quote = null
+      continue
+    }
+    if (ch === '"' || ch === "'" || ch === "`") {
+      quote = ch
+      continue
+    }
+    if (ch === "{") depth++
+    else if (ch === "}") {
+      depth--
+      if (depth === 0) return text.slice(openIndex, i + 1)
+    }
+  }
+  return null
+}
+
 function regexThresholds(content) {
   const found = {}
-  const block = String(content).match(/(?:coverageThreshold|thresholds)\s*[:=]\s*\{[\s\S]*?\}/)
-  if (!block) return found
-  for (const metric of COVERAGE_METRICS) {
-    const match = block[0].match(new RegExp(`${metric}\\s*:\\s*(\\d+(?:\\.\\d+)?)`))
-    if (match) found[metric] = Number(match[1])
+  const text = String(content)
+  const keyRe = /(?:coverageThreshold|thresholds)\s*[:=]\s*\{/g
+  for (const match of text.matchAll(keyRe)) {
+    const block = balancedObject(text, match.index + match[0].length - 1)
+    if (!block) continue
+    for (const metric of COVERAGE_METRICS) {
+      const metricRe = new RegExp(`${metric}\\s*:\\s*(\\d+(?:\\.\\d+)?)`, "g")
+      for (const metricMatch of block.matchAll(metricRe)) {
+        const value = Number(metricMatch[1])
+        found[metric] = Math.min(found[metric] ?? Number.POSITIVE_INFINITY, value)
+      }
+    }
   }
   return found
 }
