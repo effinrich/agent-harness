@@ -17,7 +17,8 @@ error forces a neighboring file.
 
 1. Read `_workspace/01_architect_scope.md` before editing.
 2. Read `AGENTS.md` for project rules and `HARNESS.md` for the loop.
-3. Implement the scoped behavior.
+3. Run `node scripts/check-harness-ready.mjs`. If it fails, stop. Do not edit product files until the harness is filled.
+4. Implement the scoped behavior.
 
 ## Working principles
 

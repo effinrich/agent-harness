@@ -19,6 +19,8 @@ Agent definitions: `.claude/agents/`. A one-file question skips the loop.
 
 Runs every command in `harness.config.json` `gates` and writes `_workspace/gates.json`. The gates pass only when that file says `pass`. Do not write the file by hand; a hook blocks it, and CI (`.github/workflows/gates.yml`) re-runs the gates and is the real verdict.
 
+Fill `harness.config.json` and confirm the Surfaces and Contracts sections before product edits. `node scripts/check-harness-ready.mjs` fails until those are filled. A hook blocks product writes until that check passes, and `verify-gates.mjs` fails closed on the same check.
+
 CI: `.github/workflows/gate-loosening.yml` fails a PR that weakens lint (oxlint, ESLint), tsconfig, test or coverage settings, unless the PR carries the `gate-change-approved` label.
 
 ## Surfaces

@@ -43,7 +43,8 @@ It installs:
 | `harness.config.json` | The gate commands |
 | `.claude/agents/harness-*.md` | The three subagents |
 | `scripts/verify-gates.mjs` | The gate runner |
-| `scripts/guard-gates-file.mjs`, `.claude/settings.json` | Claude Code hook that blocks agents from writing `gates.json` |
+| `scripts/check-harness-ready.mjs`, `scripts/guard-harness-ready.mjs` | Fail closed and block product writes until gates, Surfaces, and Contracts are filled |
+| `scripts/guard-gates-file.mjs`, `.claude/settings.json` | Claude Code hooks that block agents from writing `gates.json` and from editing product files before the harness is filled |
 | `.github/workflows/gates.yml` | Re-runs the gates in CI; the authoritative verdict |
 | `scripts/check-gate-loosening.mjs`, `scripts/gate-loosening/` | The CI guard, its tests and fixtures |
 | `.github/workflows/gate-loosening.yml` | Runs the guard on every PR |
@@ -64,7 +65,7 @@ Setup runs at the end of install. It looks for a `gate` script first, then lint,
 
 2. **Surfaces.** Setup drafts `## Surfaces` from the live tree. Edit names and paths so they match how the project is actually split. The architect scopes each request against this list.
 
-3. **Contracts.** Under `## Contracts`, confirm producer/consumer pairs (an API route and the client that calls it, a database writer and its readers). Setup lists candidates only. QA opens both sides of each pair the change touches.
+3. **Contracts.** Under `## Contracts`, confirm producer/consumer pairs (an API route and the client that calls it, a database writer and its readers). Setup lists candidates only. QA opens both sides of each pair the change touches. Delete the leftover `TODO:` line. `node scripts/check-harness-ready.mjs` stays failed, product writes stay blocked, and `verify-gates.mjs` fails closed until gates are non-empty and Surfaces and Contracts have no `TODO:`.
 
 4. **Project rules.** Keep code style, layout and product rules in your own `AGENTS.md` (or `CLAUDE.md`). Setup points `HARNESS.md` at the rules file it finds, including `workspace/AGENTS.md`. Add a line there pointing feature work at `HARNESS.md`, for example:
 
@@ -120,7 +121,7 @@ The verdict is `pass` only if every command exited 0 and the number of results m
 | Inline | new `oxlint-disable`, `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck` |
 | Tests | new `.skip`, `.only`, `.todo`, `xit`/`xdescribe`/`xtest`; test file deleted |
 | Coverage (vitest, jest, playwright configs) | threshold removed or lowered |
-| Harness | a command removed or changed in `harness.config.json`; the config deleted; `verify-gates.mjs`, `check-gate-loosening.mjs`, `guard-gates-file.mjs` or either workflow edited |
+| Harness | a command removed or changed in `harness.config.json`; the config deleted; `verify-gates.mjs`, `check-gate-loosening.mjs`, `guard-gates-file.mjs`, `check-harness-ready.mjs`, `guard-harness-ready.mjs` or either workflow edited |
 | Storybook / Chromatic | `a11y.test` downgraded; `diffThreshold` raised; `exitZeroOnChanges` added |
 
 "Generated dirs" (`node_modules`, `dist`, `build`, `coverage`, `.next`, and others) are listed in `scripts/gate-loosening/consts.mjs`; ignoring those is allowed.
@@ -146,7 +147,7 @@ node --test scripts/gate-loosening/*.test.mjs
 
 1. **CI is the verdict.** `gates.yml` runs the gate commands on a clean checkout and ignores any `gates.json` in the repo. A forged local file cannot make a PR green.
 2. **The gate can't be weakened quietly.** The CI guard fails a PR that removes or edits a gate command or touches the gate scripts and workflows, unless a human adds `gate-change-approved`.
-3. **Local writes are blocked.** The `PreToolUse` hook in `.claude/settings.json` rejects `Write`/`Edit` on `gates.json` and any shell command that mentions it. Running `verify-gates.mjs` never names the file, so it is unaffected. Agents read the file with the Read tool.
+3. **Local writes are blocked.** The `PreToolUse` hooks in `.claude/settings.json` reject `Write`/`Edit` on `gates.json`, any shell command that mentions it, and product writes while the harness is unfilled. Running `verify-gates.mjs` never names `gates.json`, so it is unaffected. Agents read the file with the Read tool.
 
 The hook matches strings, so a determined agent could obfuscate a path around it. That is acceptable because layer 1 never trusts the file. If you need the local verdict to be trustworthy, re-run `node scripts/verify-gates.mjs` yourself rather than reading the file.
 
@@ -164,4 +165,4 @@ Fix each when a real repo hits it, with a fixture in `template/scripts/gate-loos
 npm test
 ```
 
-Runs the detector tests, the installer and setup tests, and the self-checks for the gate runner and the hook.
+Runs the detector tests, the installer, setup, and readiness tests, and the self-checks for the gate runner and the hooks.

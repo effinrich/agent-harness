@@ -5,6 +5,8 @@ const MACHINERY = [
   "scripts/verify-gates.mjs",
   "scripts/check-gate-loosening.mjs",
   "scripts/guard-gates-file.mjs",
+  "scripts/check-harness-ready.mjs",
+  "scripts/guard-harness-ready.mjs",
   ".github/workflows/gates.yml",
   ".github/workflows/gate-loosening.yml",
 ]

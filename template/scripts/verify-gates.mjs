@@ -3,6 +3,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { readiness } from "./check-harness-ready.mjs";
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CONFIG = join(root, "harness.config.json");
 
@@ -51,6 +53,31 @@ if (!existsSync(CONFIG)) {
   console.error("verify-gates: missing harness.config.json at repo root");
   process.exit(1);
 }
+
+const ready = readiness(root);
+if (!ready.ready) {
+  for (const problem of ready.problems) console.error(`harness not ready: ${problem}`);
+  const startedAt = new Date().toISOString();
+  const report = {
+    writer: "scripts/verify-gates.mjs",
+    verdict: "fail",
+    startedAt,
+    finishedAt: new Date().toISOString(),
+    commands: [
+      {
+        command: "node scripts/check-harness-ready.mjs",
+        exitCode: 1,
+        tail: ready.problems.join("\n"),
+      },
+    ],
+  };
+  const out = join(root, "_workspace", "gates.json");
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, `${JSON.stringify(report, null, 2)}\n`);
+  console.log("gates fail 1 wrote _workspace/gates.json");
+  process.exit(1);
+}
+
 const gates = readGates(readFileSync(CONFIG, "utf8"));
 
 const startedAt = new Date().toISOString();

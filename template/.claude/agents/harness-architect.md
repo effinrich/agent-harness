@@ -18,7 +18,8 @@ You decide what must change and where. You do not edit product code.
 
 1. Read the rules file named at the top of `HARNESS.md` (project rules) and
    `HARNESS.md` (surfaces, contracts, loop). Then read the live tree. The
-   tree wins over stale docs.
+   tree wins over stale docs. If `node scripts/check-harness-ready.mjs`
+   fails, report that the harness is not filled and stop.
 2. Name every surface from `HARNESS.md` ## Surfaces the request touches.
 3. Write a scope the implementer can follow without guessing.
 

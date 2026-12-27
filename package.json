@@ -33,7 +33,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test \"template/scripts/gate-loosening/*.test.mjs\" install.test.mjs setup.test.mjs && node template/scripts/verify-gates.mjs --self-check && node template/scripts/guard-gates-file.mjs --self-check"
+    "test": "node --test \"template/scripts/gate-loosening/*.test.mjs\" install.test.mjs setup.test.mjs ready.test.mjs && node template/scripts/verify-gates.mjs --self-check && node template/scripts/guard-gates-file.mjs --self-check && node template/scripts/check-harness-ready.mjs --self-check && node template/scripts/guard-harness-ready.mjs --self-check"
   },
   "engines": {
     "node": ">=22"

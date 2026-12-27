@@ -25,8 +25,15 @@ function posixRel(rel) {
   return String(rel).replaceAll("\\", "/");
 }
 
+function headingIndex(markdown, heading) {
+  const marker = `## ${heading}`;
+  if (markdown.startsWith(marker)) return 0;
+  const at = markdown.indexOf(`\n${marker}`);
+  return at < 0 ? -1 : at + 1;
+}
+
 function replaceSection(markdown, heading, body) {
-  const start = markdown.indexOf(`## ${heading}`);
+  const start = headingIndex(markdown, heading);
   if (start < 0) return markdown;
   const after = markdown.indexOf("\n## ", start + 3);
   const end = after < 0 ? markdown.length : after + 1;
@@ -160,6 +167,6 @@ export function formatSetupReport(report) {
   }
   if (report.rulesFile) lines.push(`rules: ${report.rulesFile}`);
   for (const note of report.notes) lines.push(`note: ${note}`);
-  lines.push("next: confirm ## Contracts in HARNESS.md, merge the Claude hook if .claude/settings.json was skipped, then run node scripts/verify-gates.mjs");
+  lines.push("next: confirm ## Contracts in HARNESS.md, merge the Claude hook if .claude/settings.json was skipped, run node scripts/check-harness-ready.mjs, then run node scripts/verify-gates.mjs");
   return lines.join("\n");
 }
